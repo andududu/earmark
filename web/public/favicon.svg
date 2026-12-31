@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19 17">
+  <!-- the earmark tag — same tilted-tag silhouette as the menubar app,
+       hole punched via evenodd so it reads on any tab background -->
+  <path fill="#006bff" fill-rule="evenodd" d="
+    M 2.95 4.41 L 10.61 3.06 L 16.75 7.37 L 10.44 16.37 L 4.30 12.07 Z
+    M 7.04 5.98 a 1.3 1.3 0 1 0 0 2.6 a 1.3 1.3 0 1 0 0 -2.6 Z" />
+</svg>

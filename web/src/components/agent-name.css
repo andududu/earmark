@@ -1,0 +1,5 @@
+.agent-name { display:inline-flex; align-items:baseline; flex-wrap:wrap; gap:2px 5px; max-width:100%; min-width:0; vertical-align:baseline; }
+.agent-display-name { flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.agent-project { flex:0 1 auto; min-width:0; max-width:18ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:10px; font-weight:400; line-height:1.4; color:var(--text-3); background:var(--surface-2); border:1px solid var(--border); border-radius:var(--r-sm); padding:0 4px; }
+
+.agent-alias { background:none; border:0; padding:0; font-size:11px; }

@@ -1,0 +1,8 @@
+.for-you-button { gap:6px; padding:7px 9px; }
+.for-you-button.active { background:var(--active); }
+.for-you-label { font-size:12px; font-weight:550; letter-spacing:-.1px; }
+.for-you-count { min-width:16px; height:16px; padding:0 5px; border-radius:999px; background:var(--accent); color:var(--on-accent); font-size:11px; font-weight:600; line-height:16px; text-align:center; }
+.for-you-count.updates { background:var(--surface-2); color:var(--text-1); border:1px solid var(--border-2); height:16px; line-height:14px; }
+.for-you-count.questions { min-width:24px; height:21px; padding:8px 3px 0; border-radius:0; clip-path:polygon(50% 0, 100% 100%, 0 100%); line-height:12px; font-size:11px; font-weight:700; box-sizing:border-box; }
+.for-you-count.unknown { background:var(--warn-subtle); color:var(--warn); }
+@media (max-width: 720px) { .for-you-label { display:none; } }

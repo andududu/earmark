@@ -1,0 +1,37 @@
+{
+  "id": "/",
+  "name": "Earmark",
+  "short_name": "Earmark",
+  "description": "Talk to Resident and see what the agents are doing.",
+  "start_url": "/#resident",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e1310",
+  "theme_color": "#0e1310",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Resident",
+      "url": "/#resident",
+      "icons": [
+        {
+          "src": "/favicon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Status",
+      "url": "/#status"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+
+#wiki-print-root { display: none; }
+
+@media print {
+  @page { size: A4; margin: 18mm 17mm 20mm; }
+  
+  html.wiki-printing, html.wiki-printing body {
+    color-scheme: light !important;
+    background: #fff !important; color: #111 !important;
+    height: auto !important; min-height: 0 !important; overflow: visible !important;
+  }
+  
+  html.wiki-printing body > :not(#wiki-print-root) { display: none !important; }
+  html.wiki-printing #wiki-print-root { display: block; }
+}
+
+.wiki-print {
+  --print-ink: #111; --print-muted: #555; --print-rule: #c8c8c8; --print-fill: #f3f3f3; --print-link: #1a4fb4;
+  color: var(--print-ink); background: #fff;
+  
+  font-family: "Geist Variable", "Geist", -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 10.5pt; line-height: 1.5;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.wiki-print > h1 { font-size: 21pt; line-height: 1.2; margin: 0 0 14pt; font-weight: 650; letter-spacing: -0.01em; }
+.wiki-print .knowledge-markdown { font-size: inherit; line-height: inherit; overflow-wrap: break-word; }
+.wiki-print .knowledge-markdown > :first-child { margin-top: 0; }
+.wiki-print h1, .wiki-print h2, .wiki-print h3, .wiki-print h4 { color: var(--print-ink); break-after: avoid; page-break-after: avoid; break-inside: avoid; }
+.wiki-print .knowledge-markdown h1 { font-size: 17pt; margin: 18pt 0 8pt; }
+.wiki-print .knowledge-markdown h2 { font-size: 13.5pt; margin: 16pt 0 6pt; padding-bottom: 3pt; border-bottom: 0.5pt solid var(--print-rule); }
+.wiki-print .knowledge-markdown h3 { font-size: 11.5pt; margin: 12pt 0 4pt; }
+.wiki-print .knowledge-markdown h4 { font-size: 10.5pt; margin: 10pt 0 4pt; }
+.wiki-print p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+.wiki-print ul, .wiki-print ol { margin: 0 0 8pt; padding-left: 16pt; }
+.wiki-print li { margin: 2pt 0; break-inside: avoid; page-break-inside: avoid; }
+.wiki-print li > ul, .wiki-print li > ol { margin: 2pt 0 0; }
+.wiki-print li::marker { color: var(--print-muted); }
+.wiki-print a { color: var(--print-link); text-decoration: none; }
+
+.wiki-print a[href^="#"] { color: inherit; }
+.wiki-print strong { font-weight: 650; }
+.wiki-print .knowledge-markdown table {
+  display: table; width: 100%; overflow: visible; border-collapse: collapse; font-size: 9.5pt; line-height: 1.4; margin: 4pt 0 10pt;
+}
+.wiki-print .knowledge-markdown thead { display: table-header-group; }
+.wiki-print .knowledge-markdown tr { break-inside: avoid; page-break-inside: avoid; }
+.wiki-print .knowledge-markdown th, .wiki-print .knowledge-markdown td {
+  border: 0.5pt solid var(--print-rule); padding: 4pt 6pt; vertical-align: top; text-align: left;
+  min-width: 0; max-width: none; overflow-wrap: break-word;
+}
+.wiki-print .knowledge-markdown th { background: var(--print-fill); font-weight: 600; }
+.wiki-print .knowledge-markdown pre {
+  background: var(--print-fill); border: 0.5pt solid var(--print-rule); border-radius: 3pt; padding: 6pt 8pt;
+  font-size: 8.5pt; line-height: 1.45; white-space: pre-wrap; overflow: visible; break-inside: avoid;
+}
+.wiki-print .knowledge-markdown code { font-size: 0.9em; }
+.wiki-print .knowledge-markdown blockquote { border-left: 2pt solid var(--print-rule); margin: 0 0 8pt; padding-left: 10pt; color: var(--print-muted); }
+.wiki-print .knowledge-markdown hr { border: 0; border-top: 0.5pt solid var(--print-rule); margin: 12pt 0; }
+.wiki-print .muted { color: var(--print-muted); }

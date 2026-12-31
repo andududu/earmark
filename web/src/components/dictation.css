@@ -1,0 +1,32 @@
+
+.dictation-mic.on:is(.listening,.finishing) { color:var(--on-accent); background:var(--accent); }
+.dictation-mic.on:is(.listening,.finishing):hover { color:var(--on-accent); background:var(--accent-hover); }
+@media (prefers-reduced-motion: no-preference) { .dictation-mic.on:is(.listening,.finishing) { animation:pulse 1.6s ease-in-out infinite; } }
+.dictation-mic.on.starting, .dictation-mic.on.starting:hover { color:var(--text-3); background:var(--surface-2); }
+@media (prefers-reduced-motion: no-preference) { .dictation-mic.on.starting { animation:dictation-pulse 1.2s ease-in-out infinite; } }
+.dictation-bar .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; white-space:nowrap; clip-path:inset(50%); border:0; }
+.dictation-bar { display:flex; align-items:center; gap:10px; margin:0 0 8px; padding:6px 8px 6px 12px; border:1px solid var(--border); border-radius:var(--r-lg); background:var(--surface-1); font-size:12px; color:var(--text-2); }
+.dictation-dot { flex-shrink:0; width:8px; height:8px; border-radius:50%; background:var(--accent); }
+.dictation-bar.finishing .dictation-dot, .dictation-bar.starting .dictation-dot { background:var(--text-3); }
+@media (prefers-reduced-motion: no-preference) { .dictation-bar.listening .dictation-dot { animation:dictation-pulse 1.2s ease-in-out infinite; } }
+.dictation-label { flex-shrink:0; color:var(--text-1); }
+.dictation-wave { flex:1 1 0; min-width:0; overflow:hidden; height:24px; display:flex; align-items:center; justify-content:flex-end; gap:1px; }
+.dictation-wave i { flex:1 1 2px; min-width:2px; max-width:4px; border-radius:2px; background:var(--accent); transition:height 50ms linear; }
+.dictation-time { flex-shrink:0; font-variant-numeric:tabular-nums; color:var(--text-1); }
+.dictation-spinner { width:12px; height:12px; border:2px solid var(--border); border-top-color:var(--accent); border-radius:50%; }
+@media (prefers-reduced-motion: no-preference) { .dictation-spinner { animation:dictation-spin .8s linear infinite; } }
+@keyframes dictation-spin { to { transform:rotate(360deg); } }
+.dictation-actions { margin-left:auto; display:flex; gap:6px; flex-shrink:0; }
+.dictation-wave + .dictation-time + .dictation-actions { margin-left:0; }
+.dictation-actions button { display:inline-flex; align-items:center; gap:4px; min-height:32px; padding:4px 10px; border:1px solid var(--border); border-radius:6px; background:none; color:var(--text-2); font:inherit; cursor:pointer; }
+.dictation-actions button:hover:not(:disabled) { background:var(--hover); color:var(--text-1); }
+.dictation-actions button:disabled { opacity:.5; cursor:default; }
+.dictation-stop { color:var(--text-1); }
+
+@media (max-width:480px) {
+  .dictation-bar { gap:6px; padding-left:8px; }
+  .dictation-time { display:none; }
+  .dictation-actions { gap:4px; }
+  .dictation-actions button { padding-inline:6px; }
+}
+@keyframes dictation-pulse { 50% { opacity:.6; } }

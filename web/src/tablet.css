@@ -1,0 +1,92 @@
+
+@media (min-width:651px) and (max-width:1199px) and (pointer:coarse) {
+  body { container-type:inline-size; }
+  #root { padding-inline:max(16px, env(safe-area-inset-left), env(safe-area-inset-right)); }
+  :root header.topbar.workspace-topbar {
+    display:flex; flex-wrap:nowrap; gap:var(--space-2); min-height:64px;
+    margin-inline:calc(50% - 50cqw); padding:var(--space-2) max(16px, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  :root header.topbar .brand,
+  :root header.topbar .mobile-nav-toggle,
+  :root header.topbar .main-nav-phone-only,
+  :root header.topbar .main-nav-label,
+  :root header.topbar .main-nav-icon,
+  :root header.topbar .assistant-shortcut-avatar,
+  :root .nav-backdrop { display:none; }
+  :root header.topbar .main-nav {
+    display:flex; position:static; flex-direction:row; align-items:center;
+    gap:2px; width:auto; max-height:none; margin:0; padding:0; overflow:visible;
+    border:0; background:none; box-shadow:none;
+  }
+  :root header.topbar .main-nav-group { position:relative; display:flex; }
+  :root header.topbar .main-nav .dropdown { display:inline-flex; }
+  :root header.topbar .main-nav .main-nav-link {
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    width:auto; height:44px; min-height:44px; padding:0 var(--space-3); font-size:var(--fs-sm);
+  }
+  :root header.topbar .main-nav .main-nav-phone-only { display:none; }
+  :root header.topbar .main-nav .dropdown-panel.inline {
+    display:none; position:absolute; top:calc(100% + 6px); left:0;
+    min-width:200px; max-height:min(480px, 70dvh); padding:0;
+    background:var(--surface-1); box-shadow:var(--shadow-popover); border-radius:var(--r-lg);
+  }
+  :root header.topbar .main-nav .dropdown.open > .dropdown-panel.inline { display:flex; }
+  :root header.topbar .main-nav .dropdown-list { overflow-y:auto; padding:var(--space-1); }
+  :root header.topbar .main-nav .dropdown-item { min-height:44px; padding:var(--space-2) var(--space-3); }
+  :root header.topbar .workspace-controls { display:flex; flex:1; width:auto; min-width:0; border:0; }
+  :root header.topbar .workspace-controls:empty { display:flex; }
+  :root header.topbar .workspace-section { display:none; }
+  :root header.topbar .owner-tools-button { display:inline-flex; align-items:center; justify-content:center; min-width:44px; width:auto; height:44px; min-height:44px; padding:0 var(--space-2); flex-shrink:0; }
+  :root header.topbar .for-you-label,
+  :root header.topbar .assistant-shortcut-label { display:none; }
+  :root header.topbar.workspace-topbar .assistant-shortcut .ic { display:block; }
+
+  :root .chat-workspace {
+    --tablet-rail:clamp(236px, 28vw, 280px);
+    position:relative; grid-template-columns:var(--tablet-rail) minmax(0,1fr); min-height:0;
+  }
+  :root .chat-workspace .terminal-agents { padding:var(--space-3) var(--space-2); }
+  :root .chat-workspace .terminal-sidebar-heading { justify-content:space-between; margin:2px 7px var(--space-3); }
+  :root .chat-workspace .terminal-sidebar-heading b,
+  :root .chat-workspace .terminal-agents nav .chat-row > .chat-row-text,
+  :root .chat-workspace .terminal-agents :is(.chat-section-label, .chat-device-label) { display:block; }
+  :root .chat-workspace .terminal-agents > input { display:block; min-height:44px; }
+  :root .chat-workspace .terminal-agents-search { display:none; }
+  :root .chat-workspace .terminal-agents :is(.chat-fold, .chat-agent-info, .chat-pin, .chat-message-search) { display:flex; }
+  :root .chat-workspace .terminal-agents :is(.chat-assistant-section, .chat-private-section) { padding:0 0 var(--space-2); margin:0 0 var(--space-2); }
+  :root .chat-workspace .terminal-agents .chat-row { min-height:52px; gap:var(--space-2); padding:var(--space-1); }
+  :root .chat-workspace .terminal-agents .chat-pin { opacity:1; padding:0; margin-right:2px; border:0; border-radius:var(--r-sm); background:transparent; color:var(--text-3); }
+  :root .chat-workspace .terminal-agents .chat-pin.on { color:var(--accent); }
+  :root .chat-workspace .terminal-agents :is(.chat-pin, .chat-agent-info) { width:36px; min-width:36px; height:44px; }
+  :root .chat-workspace .terminal-agents .chat-fold { min-height:44px; }
+  :root .chat-workspace .terminal-agents .chat-chip-slot:not(:empty) { display:flex; width:auto; min-width:0; }
+  :root .chat-workspace .terminal-agents .chat-chip-slot:empty { display:none; }
+  :root .chat-workspace .terminal-agents .chat-fold .chat-count { display:inline; }
+  :root .chat-workspace .chat-sidebar-resize { display:none; }
+  :root .chat-workspace :is(.agent-chat-attach, .agent-chat-mic, .agent-chat-send, .agent-chat-info, .chat-status-toggle, .chat-previous-agent, .agent-chat-nudge) { min-width:44px; min-height:44px; }
+  :root .chat-workspace .agent-chat-composer textarea { min-height:44px; }
+  :root .chat-workspace .agent-chat-feed { padding-inline:var(--space-4); }
+
+  
+  :root .modal-backdrop:has(.chat-status-panel) { align-items:stretch; justify-content:flex-end; padding:0; }
+  :root .modal:has(> .modal-body > .chat-status-panel) { width:min(480px, 100%); height:100%; max-height:none; margin:0; }
+  :root .chat-status-heading :is(.chat-status-tab, .chat-status-close) { min-width:44px; min-height:44px; }
+  :root .modal .chat-status-close { display:flex; }
+  :root .modal:has(.chat-status-panel) > .modal-head { display:none; }
+  :root .chat-status-heading [role="group"] { gap:var(--space-2); }
+  :root .chat-status-body { padding:var(--space-5); }
+  :root .chat-status-card .for-you-reply.compact .for-you-reply-actions .btn { height:44px; min-height:44px; }
+  :root .chat-status-card .for-you-reply.compact :is(.for-you-paste-secret, .for-you-attach, .for-you-mic) { width:44px; min-width:44px; }
+
+  .knowledge-layout { grid-template-columns:220px minmax(0,1fr); }
+  .knowledge-content { min-width:0; padding:var(--space-5); }
+  :root :is(.knowledge-header, .knowledge-article-actions, .settings-actions, .ops-actions) .btn { min-height:44px; }
+  .section-layout { grid-template-columns:minmax(0,1fr); gap:var(--space-5); }
+  .section-strip { position:static; }
+  .section-nav { position:static; flex-direction:row; flex-wrap:wrap; gap:var(--space-1); }
+  .section-nav button { min-height:44px; padding:var(--space-2) var(--space-3); }
+  .section-nav small { display:none; }
+  .section-nav-group { display:contents; }
+  .section-nav-heading { display:none; }
+  .ops-surface, .settings-surface { padding-top:var(--space-4); }
+}

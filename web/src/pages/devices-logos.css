@@ -1,0 +1,4 @@
+
+.fleet-device-icon .device-glyph { color:var(--text-1); }
+.device-platform { display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.device-platform .device-glyph { color:var(--text-2); }
